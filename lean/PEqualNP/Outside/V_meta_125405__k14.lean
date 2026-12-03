@@ -5467,103 +5467,49 @@ theorem root2039k13 : RootFree 68719476735 (inpA 2039) 13 (inpA 2039) :=
     (by decide +kernel) (bc qsub2039 ball_nil) (by decide +kernel)
 
 namespace Region1
-
 abbrev lanes : List (Nat × Nat) := [(33294251999,12),(66588503998,11),(67662254079,11),(16777215,11),(63366237947,10),(8255455,10),(66588250046,10),(16510910,10),(65514246013,10),(24702186967,10),(32220243870,10),(12516335,10),(33294251968,10),(59070221815,10),(33294125023,10),(50478382016,10),(31146116957,9),(7989150,9),(56922213749,9),(32220120990,9),(24702092759,9),(61218229881,9),(11799405,8),(22554084693,8),(48330181440,8),(31146116928,8),(63366479611,10),(59070447095,10),(16244605,9),(33286125535,9),(31146235741,9),(16110121935,9),(64440487740,9),(54774414579,9),(63366475835,9),(66588503936,9),(50478189551,9),(61218463353,9),(62292471482,9),(66572251070,9),(48330365805,9),(8255424,8),(32220241950,8),(24702185495,8),(32220243840,8),(7722845,8),(16110121920,8),(12250030,8),(11983725,8),(48330181485,8),(33294124992,8),(22554170709,8),(41886157287,8),(31138633565,8),(6125015,8),(24696157655,8),(48330365760,8),(50466061248,8),(7518056903,8),(3994575,8),(61218459705,8),(15994749,8),(15445690,8),(15978300,8),(63366234171,8)]
+
 abbrev clear (n : Nat) (s : St) : Bool := !noptF 67662512127 11825324827 55837187300 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 n s.ls s.pz s.ws
+
 abbrev w0 : W := ⟨63,0xffffffffffffffff,0x30003000300030003000300030003000300030003000300030003,0xfffcfffcfffcfffc,0x3000300030003000300030003000300030003fffcfffcfffcfffc,bits25,0,bits25⟩
+
 abbrev w1 : W := ⟨4032,0xffffffff0000000000000000,0x3c003c003c003c003c003c003c003c003c003c003c003c003c003c,0xffc3ffc30000000000000000,0x3c003c003c003c003c003c003c003cffc3ffc3003c003c003c003c,bits29,0,bits29⟩
+
 abbrev w2 : W := ⟨258048,0xffff000000000000000000000000,0x7c007c007c007c007c007c007c007c007c007c007c007c007c007c0,0xf83f000000000000000000000000,0x7c007c007c007c007c007c007c0f83f07c007c007c007c007c007c0,bits16,0,bits16⟩
+
 abbrev w3 : W := ⟨16515072,0xffffffffffffffff0000000000000000000000000000,0x18001800180018001800180018001800180018001800180018001800,0xe7ffe7ffe7ffe7ff0000000000000000000000000000,0x180018001800e7ffe7ffe7ffe7ff1800180018001800180018001800,bits31,0,bits31⟩
+
 abbrev w4 : W := ⟨67645734912,0xffffffffffff00000000000000000000000000000000000000000000,0xe000e000e000e000e000e000e000e000e000e000e000e000e000e000,0x1fff1fff1fff00000000000000000000000000000000000000000000,0x1fff1fff1fffe000e000e000e000e000e000e000e000e000e000e000,bits19,0,bits19⟩
+
 abbrev w5 : W := ⟨1074008129,0xffff0000000000000000000000000000000000000000ffff,0x8440844084408440844084408440844084408440844084408440844,0xf7bb0000000000000000000000000000000000000000f7bb,0x8440844f7bb0844084408440844084408440844084408440844f7bb,bits23,0,bits23⟩
+
 abbrev w6 : W := ⟨2148016258,0xffff0000000000000000ffffffff0000000000000000ffff0000,0x80008000800080008000800080008000800080008000800080008,0xfff70000000000000000fff7fff70000000000000000fff70000,0x8fff70008000800080008fff7fff70008000800080008fff70008,bits5,0,bits5⟩
+
 abbrev w7 : W := ⟨4296032516,0xffff000000000000ffff0000000000000000,0x20812081208120812081208120812081208120812081208120812081,0xdf7e000000000000df7e0000000000000000,0x20812081208120812081df7e208120812081df7e2081208120812081,bits27,0,bits27⟩
+
 abbrev w8 : W := ⟨8592065032,0xffff0000000000000000000000000000ffff00000000ffff00000000,0x11001100110011001100110011001100110011001100110011001100,0xeeff0000000000000000000000000000eeff00000000eeff00000000,0xeeff1100110011001100110011001100eeff11001100eeff11001100,bits11,0,bits11⟩
+
 abbrev w9 : W := ⟨17184130064,0xffff00000000000000000000ffff000000000000,0x42104210421042104210421042104210421042104210421042104210,0xbdef00000000000000000000bdef000000000000,0x4210421042104210bdef42104210421042104210bdef421042104210,bits22,0,bits22⟩
-abbrev w10 : W := ⟨34368260128,0xffff0000000000000000000000000000000000000000,0x84228422842284228422842284228422842284228422842284228422,0x7bdd0000000000000000000000000000000000000000,0x8422842284227bdd8422842284228422842284228422842284228422,bits14,0,bits14⟩
-abbrev s0 : St := (0,0x218a28a18e28618a38a18a28628a28e28a28e18618618618618a28a28618608618218608a18218218618608608a0860820,[w0,w1,w2,w3,w5,w6,w7,w8,w9])
-abbrev s1 : St := (0,0x218618618a28a18e28e18a28618628a28a28a18a18618618618a28e1861860860821860861821821821860820860820820,[w0,w1,w2,w4,w5,w6,w7,w8,w9])
+
 abbrev s2 : St := (0,0x228618a18a28618a28a28a38a18628a28a28a18618628618618a28a18618a18a18628a1862822861821861821861821820,[w0,w1,w3,w4,w5,w6,w7,w8,w9])
-abbrev s3 : St := (0,0x228618628a28618a28a18a28618628a28e38a18618618628618a28a1861860860821860861821821821860820860820820,[w0,w2,w3,w4,w5,w6,w7,w8,w9])
-abbrev s4 : St := (0,0x218618618a28a28a28a18a38618638a38a28e18618618a18618a28a18618a1860821860861861822821860820860820820,[w1,w2,w3,w4,w5,w6,w7,w8,w9])
+
 abbrev s5 : St := (0,0x218618618a28618a28a18a28618628a28a28a18618618618618a28a1861860860821860861821821821860820860820820,[w0,w1,w2,w3,w4,w5,w6,w7,w8,w9])
-abbrev roots : List St := [s0,s1,s2,s3,s4,s5]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem rootList : (((mkInpwA 67662512127 11825324827 lanes (inpA 4095)).sublists.filter (okRoot 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 bits1 12)).map (fun l => (⟨0,Nat.sub bits1 (sumC l),l⟩ : St))) = roots := by rfl
-
-abbrev cs0 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 11 s0
-abbrev p0 := clear 11
-
-theorem g0_0n2 : part cs0 p0 0 2 := by decide +kernel
-
-theorem g0_2n1 : part cs0 p0 2 1 := by decide +kernel
-
-abbrev z0_3 : W := ⟨16,0xffff000000000000,0,0xffff000000000000,0xffff000000000000,0x41041000001001041041001000041000001040000040000000041001000000000040001040000000000000000,0,0x41041000001001041041001000041000001040000040000000041001000000000040001040000000000000000⟩
-abbrev s0_3 : St := (16,0x218a28a18a18618a38a08a18218628e18a28a08618608218618628a28618208608218608a18218208218608608a0860820,[z0_3,w1,w2,w3,w5,w6,w7,w8])
-set_option maxRecDepth 100000 in
-theorem link0_3 : cs0[3]! = s0_3 := by rfl
-
-abbrev cs0_3 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 10 s0_3
-abbrev p0_3 := clear 10
-
-theorem g0_3_0n2 : part cs0_3 p0_3 0 2 := by decide +kernel
-
-theorem g0_3_2n5 : part cs0_3 p0_3 2 5 := by decide +kernel
-
-theorem g0_3_7n3 : part cs0_3 p0_3 7 3 := by decide +kernel
-
-theorem g0_3_10n2 : part cs0_3 p0_3 10 2 := by decide +kernel
-
-theorem g0_3_12n7 : part cs0_3 p0_3 12 7 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem h0_3 : clear 11 s0_3 = true := by
-  apply clear_one (k := 8) (early := by decide +kernel)
-  change cs0_3.all p0_3 = true
-  let go := @part_next St cs0_3 p0_3
-  exact @go 0 2 g0_3_0n2 (@go 2 5 g0_3_2n5 (@go 7 3 g0_3_7n3 (@go 10 2 g0_3_10n2 (@go 12 7 g0_3_12n7 (by decide +kernel)))))
-
-set_option maxRecDepth 100000 in
-theorem g0_3n1 : ((cs0.drop 3).take 1).all p0 = true := by
-  exact checkedPart cs0 p0 3 ((congrArg p0 link0_3).trans h0_3)
-
-theorem g0_4n2 : part cs0 p0 4 2 := by decide +kernel
-
-theorem g0_6n2 : part cs0 p0 6 2 := by decide +kernel
-
-theorem g0_8n2 : part cs0 p0 8 2 := by decide +kernel
-
-theorem g0_10n5 : part cs0 p0 10 5 := by decide +kernel
-
-theorem g0_15n1 : part cs0 p0 15 1 := by decide +kernel
-
-theorem g0_16n5 : part cs0 p0 16 5 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c0 : clear 12 s0 = true := by
-  apply clear_one (k := 9) (early := by decide +kernel)
-  change cs0.all p0 = true
-  let go := @part_next St cs0 p0
-  exact @go 0 2 g0_0n2 (@go 2 1 g0_2n1 (@go 3 1 g0_3n1 (@go 4 2 g0_4n2 (@go 6 2 g0_6n2 (@go 8 2 g0_8n2 (@go 10 5 g0_10n5 (@go 15 1 g0_15n1 (@go 16 5 g0_16n5 (by decide +kernel)))))))))
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c1 : clear 12 s1 = true := by decide +kernel
 
 abbrev cs2 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 11 s2
+
 abbrev p2 := clear 11
 
 theorem g2_0n1 : part cs2 p2 0 1 := by decide +kernel
 
 abbrev z2_1 : W := ⟨16515135,0xffffffffffffffff000000000000ffffffffffffffff,0x18031803180318031803180318031803180318031803180318031803,0xe7fce7fce7fce7fc000000000000e7fce7fce7fce7fc,0x180318031803e7fce7fce7fce7fc180318031803e7fce7fce7fce7fc,0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000,0,0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s2_1 : St := (16515135,0x228618a18a28218628628a38a18628a28a28a18218628618618a28618618a18a18628a1862822861821861821861821820,[z2_1,w3,w1,w4,w5,w6,w7,w8,w9])
+
 set_option maxRecDepth 100000 in
 theorem link2_1 : cs2[1]! = s2_1 := by rfl
 
 abbrev cs2_1 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 10 s2_1
+
 abbrev p2_1 := clear 10
 
 theorem g2_1_0n9 : part cs2_1 p2_1 0 9 := by decide +kernel
@@ -5587,11 +5533,14 @@ theorem g2_1n1 : ((cs2.drop 1).take 1).all p2 = true := by
 theorem g2_2n1 : part cs2 p2 2 1 := by decide +kernel
 
 abbrev z2_3 : W := ⟨4296032575,0xffff000000000000ffffffffffffffffffff,0x20832083208320832083208320832083208320832083208320832083,0xdf7c000000000000df7cdf7cdf7cdf7cdf7c,0x20832083208320832083df7c208320832083df7cdf7cdf7cdf7cdf7c,0,0,0⟩
+
 abbrev s2_3 : St := (4296032575,0x228618a18a28618a28a28a38a18628a28a28a18618628618618a28a18618a18a18628a1862822861821861821861821820,[z2_3,w1,w3,w4,w5,w6,w8,w9])
+
 set_option maxRecDepth 100000 in
 theorem link2_3 : cs2[3]! = s2_3 := by rfl
 
 abbrev cs2_3 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 10 s2_3
+
 abbrev p2_3 := clear 10
 
 theorem g2_3_0n12 : part cs2_3 p2_3 0 12 := by decide +kernel
@@ -5617,11 +5566,14 @@ theorem g2_6n1 : part cs2 p2 6 1 := by decide +kernel
 theorem g2_7n2 : part cs2 p2 7 2 := by decide +kernel
 
 abbrev z2_9 : W := ⟨1074012097,0xffff00000000000000000000ffffffff000000000000ffff,0x87c087c087c087c087c087c087c087c087c087c087c087c087c087c,0xf78300000000000000000000f783f783000000000000f783,0x87c087cf783087c087c087c087c087cf783f783087c087c087cf783,0x1000000000000000000000000000000000000000000000000000000000000000,0,0x1000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s2_9 : St := (1074012097,0x228618a18a28618a28a28a38a18628a28a28a18618628618618a28a18618a18a18628a1862822861821861821861821820,[z2_9,w0,w3,w4,w6,w7,w8,w9])
+
 set_option maxRecDepth 100000 in
 theorem link2_9 : cs2[9]! = s2_9 := by rfl
 
 abbrev cs2_9 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 10 s2_9
+
 abbrev p2_9 := clear 10
 
 theorem g2_9_0n2 : part cs2_9 p2_9 0 2 := by decide +kernel
@@ -5635,11 +5587,14 @@ theorem g2_9_8n2 : part cs2_9 p2_9 8 2 := by decide +kernel
 theorem g2_9_10n2 : part cs2_9 p2_9 10 2 := by decide +kernel
 
 abbrev z2_9_12 : W := ⟨2164007042,0xffff0000ffffffffffffffffffff0000000000000000ffff0000,0x18081808180818081808180818081808180818081808180818081808,0xe7f70000e7f7e7f7e7f7e7f7e7f70000000000000000e7f70000,0x1808e7f71808e7f7e7f7e7f7e7f7e7f71808180818081808e7f71808,0x40000000000000000000000000000000000000000000000000000000000000000000000000000000,0,0x40000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s2_9_12 : St := (2164007042,0x228618a18a28618a28a28a38a18628a28a28a18618628618618a28a18618a18a18628a1862822861821861821861821820,[z2_9_12,z2_9,w0,w4,w7,w8,w9])
+
 set_option maxRecDepth 100000 in
 theorem link2_9_12 : cs2_9[12]! = s2_9_12 := by rfl
 
 abbrev cs2_9_12 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 9 s2_9_12
+
 abbrev p2_9_12 := clear 9
 
 theorem g2_9_12_0n11 : part cs2_9_12 p2_9_12 0 11 := by decide +kernel
@@ -5681,11 +5636,14 @@ theorem g2_9n1 : ((cs2.drop 9).take 1).all p2 = true := by
   exact checkedPart cs2 p2 9 ((congrArg p2 link2_9).trans h2_9)
 
 abbrev z2_10 : W := ⟨1074012097,0xffff00000000000000000000ffffffff000000000000ffff,0x87c087c087c087c087c087c087c087c087c087c087c087c087c087c,0xf78300000000000000000000f783f783000000000000f783,0x87c087cf783087c087c087c087c087cf783f783087c087c087cf783,0x1000000000000000000000000000000000000000000000000000000000000000,0,0x1000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s2_10 : St := (1074012097,0x218618a08a28618a28a28a38a18628a28618a18618628608618a28a18618a18a18628a1862822861821861821861821820,[z2_10,w1,w0,w3,w4,w6,w7,w8,w9])
+
 set_option maxRecDepth 100000 in
 theorem link2_10 : cs2[10]! = s2_10 := by rfl
 
 abbrev cs2_10 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 10 s2_10
+
 abbrev p2_10 := clear 10
 
 theorem g2_10_0n8 : part cs2_10 p2_10 0 8 := by decide +kernel
@@ -5715,11 +5673,14 @@ theorem g2_12n2 : part cs2 p2 12 2 := by decide +kernel
 theorem g2_14n3 : part cs2 p2 14 3 := by decide +kernel
 
 abbrev z2_17 : W := ⟨2164007042,0xffff0000ffffffffffffffffffff0000000000000000ffff0000,0x18081808180818081808180818081808180818081808180818081808,0xe7f70000e7f7e7f7e7f7e7f7e7f70000000000000000e7f70000,0x1808e7f71808e7f7e7f7e7f7e7f7e7f71808180818081808e7f71808,0x40000000000000000000000000000000000000000000000000000000000000000000000000000000,0,0x40000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s2_17 : St := (2164007042,0x228618a18a28618a28a28a38a18628a28a28a18618628618618a28a18618a18a18628a1862822861821861821861821820,[z2_17,w0,w1,w4,w5,w7,w8,w9])
+
 set_option maxRecDepth 100000 in
 theorem link2_17 : cs2[17]! = s2_17 := by rfl
 
 abbrev cs2_17 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 10 s2_17
+
 abbrev p2_17 := clear 10
 
 theorem g2_17_0n9 : part cs2_17 p2_17 0 9 := by decide +kernel
@@ -5762,34 +5723,8 @@ theorem c2 : clear 12 s2 = true := by
   let go := @part_next St cs2 p2
   exact @go 0 1 g2_0n1 (@go 1 1 g2_1n1 (@go 2 1 g2_2n1 (@go 3 1 g2_3n1 (@go 4 2 g2_4n2 (@go 6 1 g2_6n1 (@go 7 2 g2_7n2 (@go 9 1 g2_9n1 (@go 10 1 g2_10n1 (@go 11 1 g2_11n1 (@go 12 2 g2_12n2 (@go 14 3 g2_14n3 (@go 17 1 g2_17n1 (@go 18 1 g2_18n1 (@go 19 2 g2_19n2 (@go 21 2 g2_21n2 (@go 23 4 g2_23n4 (@go 27 5 g2_27n5 (@go 32 3 g2_32n3 (@go 35 12 g2_35n12 (by decide +kernel))))))))))))))))))))
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c3 : clear 12 s3 = true := by decide +kernel
-
-abbrev cs4 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 11 s4
-abbrev p4 := clear 11
-
-theorem g4_0n3 : part cs4 p4 0 3 := by decide +kernel
-
-theorem g4_3n2 : part cs4 p4 3 2 := by decide +kernel
-
-theorem g4_5n2 : part cs4 p4 5 2 := by decide +kernel
-
-theorem g4_7n4 : part cs4 p4 7 4 := by decide +kernel
-
-theorem g4_11n3 : part cs4 p4 11 3 := by decide +kernel
-
-theorem g4_14n5 : part cs4 p4 14 5 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c4 : clear 12 s4 = true := by
-  apply clear_one (k := 9) (early := by decide +kernel)
-  change cs4.all p4 = true
-  let go := @part_next St cs4 p4
-  exact @go 0 3 g4_0n3 (@go 3 2 g4_3n2 (@go 5 2 g4_5n2 (@go 7 4 g4_7n4 (@go 11 3 g4_11n3 (@go 14 5 g4_14n5 (by decide +kernel))))))
-
 abbrev cs5 := kidsL 67662512127 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff bits3 11 s5
+
 abbrev p5 := clear 11
 
 theorem g5_0n5 : part cs5 p5 0 5 := by decide +kernel
@@ -5811,7 +5746,6 @@ theorem c5 : clear 12 s5 = true := by
   change cs5.all p5 = true
   let go := @part_next St cs5 p5
   exact @go 0 5 g5_0n5 (@go 5 2 g5_5n2 (@go 7 1 g5_7n1 (@go 8 7 g5_8n7 (@go 15 8 g5_15n8 (@go 23 6 g5_23n6 (by decide +kernel))))))
-
 end Region1
 
 namespace Block0
@@ -6831,17 +6765,75 @@ def row523 := baseLane 59070447095 9 154 [row349,row520,row174,row521,row522] (b
 
 def row524 := baseLane 48330365805 8 96 [row481,row482,row511,row410,row498,row484,row266,row447,row389,row432,row468,row393,row470,row261,row260,row258] (by decide +kernel)
 
-namespace Region1
 
+namespace Region1
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem assembled : SubRefuteFrom 67662512127 (inpA 4095) 12 := by
+theorem factsOK : ∀ p ∈ lanes, SubRefuteFrom p.1 (inpA 4095) (p.2 - 1) := by
   let g := on4095
   let facts : List (Lane (inpA 4095)) := [g (wholeLane face0),g row467,g row491,g row507,g row62,g row392,g row445,g row434,g row486,g row354,g row386,g row505,g row313,g row480,g row404,g row516,g row396,g row364,g row475,g row370,g row326,g row19,g row482,g row317,g row481,g row264,g row519,g row523,g row506,g row418,g row417,g row411,g row451,g row175,g row183,g row450,g row490,g row184,g row185,g row466,g row524,g row297,g row385,g row352,g row309,g row388,g row280,g row419,g row498,g row484,g row312,g row343,g row479,g row414,g row349,g row348,g row511,g row515,g row335,g row387,g row182,g row485,g row72,g row430,g row60]
-  apply prove_submatAS (target := 11825324827) (ngoal := 55837187300) (m60 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff) (guard := bits3) (binit := bits1) (lanes := lanes) (by decide +kernel) (laneList facts (by rfl))
-  rw [rootList]
-  exact (Bool.and_eq_true_iff.mpr ⟨c0,(Bool.and_eq_true_iff.mpr ⟨c1,(Bool.and_eq_true_iff.mpr ⟨c2,(Bool.and_eq_true_iff.mpr ⟨c3,(Bool.and_eq_true_iff.mpr ⟨c4,(Bool.and_eq_true_iff.mpr ⟨c5,rfl⟩)⟩)⟩)⟩)⟩)⟩)
+  exact laneList facts (by rfl)
 
+abbrev masks : List Nat := [1999, 2023, 2027, 2029, 2030, 2031]
+abbrev projected (a : Nat) := (inpA a).map (fun w => w &&& 67662512127)
+abbrev P (a : Nat) := RootFree 67662512127 (inpA a) 12 (inpA a)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem wiresGood : masks.all (fun a => (projected a).all (fun w => w != 0 && w != 67662512127)) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem covers : ((mkInpwA 67662512127 11825324827 lanes (inpA 4095)).sublists.filter (fun l => reqIn 67662512127 [] l && okRoot 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff (packedGuard lanes.length) (packedBInit 12 lanes) 12 l)).all (fun l => masks.any (fun a => l.map W.tt == projected a)) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem combined (all : ∀ a ∈ masks, P a) : SubRefuteFrom 67662512127 (inpA 4095) 12 := by
+  apply subRefuteFrom_of_rootFree
+  have chk : checkNodeS 67662512127 11825324827 55837187300 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff (packedGuard lanes.length) (packedBInit 12 lanes) 12 lanes = true := by decide +kernel
+  apply coverByRoots (checkNodeA_mk (A := inpA 4095) chk) factsOK
+  intro l hl zs hz hp
+  obtain ⟨a,ha,he⟩ := List.any_eq_true.mp (List.all_eq_true.mp covers l hl)
+  have eq := beq_iff_eq.mp he
+  rw [eq] at hp
+  apply (all a ha) zs (projected a).toFinset hz _ _ hp
+  · intro x hx
+    have hx' := List.mem_toFinset.mp hx
+    have good := List.all_eq_true.mp (List.all_eq_true.mp wiresGood a ha) x hx'
+    have nontrivial : x ≠ 0 ∧ x ≠ 67662512127 := by simpa using good
+    exact Finset.mem_filter.mpr ⟨hx, nontrivial⟩
+  · intro v hv
+    exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨v,hv,rfl⟩)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt1999 := provedLane (inpA 1999) 50478189504 9 56 [restrictLane 1999 row481,restrictLane 1999 row21,restrictLane 1999 row476,restrictLane 1999 row435,restrictLane 1999 row470,restrictLane 1999 row0,restrictLane 1999 row1,restrictLane 1999 row436,restrictLane 1999 row270,restrictLane 1999 row275,restrictLane 1999 row274,restrictLane 1999 row261,restrictLane 1999 row2,restrictLane 1999 row438,restrictLane 1999 row3] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt1999 : P 1999 := prove_rootFreeExact (target := 11825324827) (ngoal := 55837187300) (m60 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff) (lanes := [(50478189504,10)]) (guard := packedGuard [(50478189504,10)].length) (binit := packedBInit 12 [(50478189504,10)]) (by decide +kernel) (bc boundAt1999.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt2023 := provedLane (inpA 2023) 11799405 8 36 [restrictLane 2023 row258,restrictLane 2023 row10,restrictLane 2023 row259,restrictLane 2023 row260] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt2023 : P 2023 := prove_rootFreeExact (target := 11825324827) (ngoal := 55837187300) (m60 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff) (lanes := [(11799405,9)]) (guard := packedGuard [(11799405,9)].length) (binit := packedBInit 12 [(11799405,9)]) (by decide +kernel) (bc boundAt2023.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt2027 : P 2027 := prove_rootFreeExact (target := 11825324827) (ngoal := 55837187300) (m60 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff) (lanes := lanes) (guard := packedGuard lanes.length) (binit := packedBInit 12 lanes) (by decide +kernel) (fun p hp => subRefuteFrom_mono (A := inpA 2027) (A' := inpA 4095) (by decide +kernel) (factsOK p hp)) (Bool.or_eq_true_iff.mpr (Or.inr c2))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt2029 := provedLane (inpA 2029) 11799405 8 36 [restrictLane 2029 row258,restrictLane 2029 row10,restrictLane 2029 row259,restrictLane 2029 row260] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt2029 : P 2029 := prove_rootFreeExact (target := 11825324827) (ngoal := 55837187300) (m60 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff) (lanes := [(11799405,9)]) (guard := packedGuard [(11799405,9)].length) (binit := packedBInit 12 [(11799405,9)]) (by decide +kernel) (bc boundAt2029.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt2030 := provedLane (inpA 2030) 15994749 9 56 [restrictLane 2030 row482,restrictLane 2030 row433,restrictLane 2030 row7,restrictLane 2030 row469,restrictLane 2030 row258,restrictLane 2030 row11,restrictLane 2030 row10,restrictLane 2030 row259,restrictLane 2030 row391,restrictLane 2030 row260,restrictLane 2030 row314,restrictLane 2030 row360,restrictLane 2030 row16,restrictLane 2030 row442,restrictLane 2030 row46] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt2030 : P 2030 := prove_rootFreeExact (target := 11825324827) (ngoal := 55837187300) (m60 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff) (lanes := [(15994749,10)]) (guard := packedGuard [(15994749,10)].length) (binit := packedBInit 12 [(15994749,10)]) (by decide +kernel) (bc boundAt2030.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt2031 : P 2031 := prove_rootFreeExact (target := 11825324827) (ngoal := 55837187300) (m60 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff) (lanes := lanes) (guard := packedGuard lanes.length) (binit := packedBInit 12 lanes) (by decide +kernel) (fun p hp => subRefuteFrom_mono (A := inpA 2031) (A' := inpA 4095) (by decide +kernel) (factsOK p hp)) (Bool.or_eq_true_iff.mpr (Or.inr c5))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem assembled : SubRefuteFrom 67662512127 (inpA 4095) 12 := combined (bc (P := P) rebuilt1999 (bc (P := P) rebuilt2023 (bc (P := P) rebuilt2027 (bc (P := P) rebuilt2029 (bc (P := P) rebuilt2030 (bc (P := P) rebuilt2031 ball_nil))))))
 end Region1
 
 set_option maxRecDepth 100000 in
@@ -6888,157 +6880,32 @@ theorem root3039k13 : RootFree 68719476735 (inpA 3039) 13 (inpA 3039) :=
     (by decide +kernel) (bc qsub3039 ball_nil) (by decide +kernel)
 
 namespace Region2
-
 abbrev lanes : List (Nat × Nat) := [(511305630,10),(32723437470,10),(32220243870,10),(32715696030,9),(32723560320,9),(32723558430,9),(28360418970,9),(28360418944,8),(32723435550,8),(15270994816,8),(32723437440,8),(32715573150,8),(28360312474,8),(30541874972,8),(238609294,8),(30541873180,7),(15270937472,7),(30534534940,7),(477103900,7),(15267324800,7),(30541874944,7),(238609280,7),(15270993920,7),(28360417280,7),(234939278,7),(28360312448,7),(238608398,7),(238551950,7),(7989150,9),(32220120990,9),(32220241950,8),(32220243840,8),(443131546,7),(5858710,7),(15036113792,7),(58254,6),(503441310,7),(511303710,7),(7989120,7),(6923930,7),(30072111132,6),(15267324814,7),(15267267470,6),(23622321558,6),(6923904,6),(238551054,5),(477102108,5),(91542,6),(32212379520,7),(3728270,7),(7341852,6),(30072225820,7),(23628088726,7),(3670926,6),(3728256,6),(15036056448,6),(30541987868,7),(15267267456,5),(27924211354,8),(27924104832,6),(30072227584,7),(32715696000,7),(469763868,5),(15270936590,6),(7456540,7)]
+
 abbrev clear (n : Nat) (s : St) : Bool := !noptF 32723560350 10743194394 21980365956 0x7fffffffffffffffffffffffffffffffffff bits3 n s.ls s.pz s.ws
+
 abbrev w0 : W := ⟨30,549755813887,0x400200100080040020010008004002001,549688696830,0x40020010008004002001000fffbffdffe,bits10,0,bits10⟩
+
 abbrev w1 : W := ⟨1920,0x1ffffff8000000000,0x1800c006003001800c006003001800c006,0x1ff9ffc8000000000,0x1800c006003001800dff9ffc801800c006,bits7,0,bits7⟩
+
 abbrev w2 : W := ⟨122880,0x3ffe0000000000000000,0xe007003801c00e007003801c00e0070038,0x3f8e0000000000000000,0xe007003801c00e3f8e03801c00e0070038,bits8,0,bits8⟩
+
 abbrev w3 : W := ⟨7864320,0x1fffffffffc0000000000000000000,0x10008004002001000800400200100080040,0x1fbffdffefc0000000000000000000,0x100081fbffdffefc0800400200100080040,bits20,0,bits20⟩
+
 abbrev w4 : W := ⟨32212254720,0x7fffffe00000000000000000000000000000,0x6003001800c006003001800c006003001800,0x1ffcffe00000000000000000000000000000,0x1ffcfff800c006003001800c006003001800,bits6,0,bits6⟩
+
 abbrev w5 : W := ⟨2181570690,0x3ffe0000007fffffe0000000000001fff,0x20810408204102081040820410208104082,0x3efa0000007df7efa0000000000001f7d,0x20befa0820417df7efa0820410208105f7d,bits26,0,bits26⟩
+
 abbrev w6 : W := ⟨4363141380,0xfff8000000000fff8000000000,0x2425212909484a425212909484a425212909,0xb7b0000000000b7b0000000000,0x2425212909b7b2425212909b7b2425212909,bits28,0,bits28⟩
+
 abbrev w7 : W := ⟨8726282760,0x7ffc0000000000000001fff0000003ffe000,0x9404a025012809404a025012809404a0250,0x76bc0000000000000001daf0000003b5e000,0x76bc4a025012809404a1daf1280943b5e250,bits30,0,bits30⟩
+
 abbrev w8 : W := ⟨17452565520,0x1fff00000000000000007ffc000000,0x5092849424a125092849424a125092849424,0xbdb00000000000000002f6c000000,0x5092848bdba125092849424a122f6e849424,bits4,0,bits4⟩
-abbrev s0 : St := (0,0x228e28a28a28e28e38e28a28e28a28e28a38e28a28a28e38a28a28618a28628628a18a18628628618618a1861861861820,[w0,w1,w2,w3,w4,w5,w6,w7])
-abbrev s1 : St := (0,0x228a28a28a28a28a28a38a28a28e28a28e28a28a28a28a28e28a2861861861861861861861861861861861861861861820,[w0,w1,w2,w3,w4,w5,w6,w8])
-abbrev s2 : St := (0,0x228a28a28e38a28a28a28a28a28a28a38a28a28e28a28a28a38a28618618a18a18618618618618628618618a2861861820,[w0,w1,w2,w3,w4,w5,w7,w8])
-abbrev s3 : St := (0,0x238a38a38a28a38a28a28e38a28a38a28a28a38a28a28a28a28a28618618618618628628a18a18a1861861861861861820,[w0,w1,w2,w3,w4,w6,w7,w8])
+
 abbrev s4 : St := (0,0x228a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a2861861861861861861861861861861861861861861820,[w0,w1,w2,w3,w4,w5,w6,w7,w8])
-abbrev roots : List St := [s0,s1,s2,s3,s4]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem rootList : (((mkInpwA 32723560350 10743194394 lanes (inpA 4079)).sublists.filter (okRoot 0x7fffffffffffffffffffffffffffffffffff bits3 bits2 11)).map (fun l => (⟨0,Nat.sub bits2 (sumC l),l⟩ : St))) = roots := by rfl
-
-abbrev cs0 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 10 s0
-abbrev p0 := clear 10
-
-theorem g0_0n1 : part cs0 p0 0 1 := by decide +kernel
-
-theorem g0_1n1 : part cs0 p0 1 1 := by decide +kernel
-
-theorem g0_2n1 : part cs0 p0 2 1 := by decide +kernel
-
-theorem g0_3n1 : part cs0 p0 3 1 := by decide +kernel
-
-theorem g0_4n1 : part cs0 p0 4 1 := by decide +kernel
-
-theorem g0_5n3 : part cs0 p0 5 3 := by decide +kernel
-
-theorem g0_8n5 : part cs0 p0 8 5 := by decide +kernel
-
-theorem g0_13n1 : part cs0 p0 13 1 := by decide +kernel
-
-theorem g0_14n2 : part cs0 p0 14 2 := by decide +kernel
-
-abbrev z0_16 : W := ⟨2181572482,0x3ffe0000007ffffffffffff8000001fff,0x21810c086043021810c086043021810c086,0x3ef20000007de7ef3f79fbc8000001f79,0x21bef20860437de7ef3f79fbc821810df79,0x1000000040000001000000001000000000000000000000000000000000000040000000000000000000000,0,0x1000000040000001000000001000000000000000000000000000000000000040000000000000000000000⟩
-abbrev s0_16 : St := (2181572482,0x228e28a28a28e28e38e28a28e28a28e28a38e28a28a28e38a28a28618a28628628a18a18628628618618a1861861861820,[z0_16,w0,w2,w3,w4,w6,w7])
-set_option maxRecDepth 100000 in
-theorem link0_16 : cs0[16]! = s0_16 := by rfl
-
-abbrev cs0_16 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s0_16
-abbrev p0_16 := clear 9
-
-theorem g0_16_0n10 : part cs0_16 p0_16 0 10 := by decide +kernel
-
-theorem g0_16_10n7 : part cs0_16 p0_16 10 7 := by decide +kernel
-
-theorem g0_16_17n13 : part cs0_16 p0_16 17 13 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem h0_16 : clear 10 s0_16 = true := by
-  apply clear_one (k := 7) (early := by decide +kernel)
-  change cs0_16.all p0_16 = true
-  let go := @part_next St cs0_16 p0_16
-  exact @go 0 10 g0_16_0n10 (@go 10 7 g0_16_10n7 (@go 17 13 g0_16_17n13 (by decide +kernel)))
-
-set_option maxRecDepth 100000 in
-theorem g0_16n1 : ((cs0.drop 16).take 1).all p0 = true := by
-  exact checkedPart cs0 p0 16 ((congrArg p0 link0_16).trans h0_16)
-
-theorem g0_17n3 : part cs0 p0 17 3 := by decide +kernel
-
-theorem g0_20n1 : part cs0 p0 20 1 := by decide +kernel
-
-theorem g0_21n3 : part cs0 p0 21 3 := by decide +kernel
-
-theorem g0_24n2 : part cs0 p0 24 2 := by decide +kernel
-
-theorem g0_26n1 : part cs0 p0 26 1 := by decide +kernel
-
-theorem g0_27n4 : part cs0 p0 27 4 := by decide +kernel
-
-theorem g0_31n1 : part cs0 p0 31 1 := by decide +kernel
-
-theorem g0_32n17 : part cs0 p0 32 17 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c0 : clear 11 s0 = true := by
-  apply clear_one (k := 8) (early := by decide +kernel)
-  change cs0.all p0 = true
-  let go := @part_next St cs0 p0
-  exact @go 0 1 g0_0n1 (@go 1 1 g0_1n1 (@go 2 1 g0_2n1 (@go 3 1 g0_3n1 (@go 4 1 g0_4n1 (@go 5 3 g0_5n3 (@go 8 5 g0_8n5 (@go 13 1 g0_13n1 (@go 14 2 g0_14n2 (@go 16 1 g0_16n1 (@go 17 3 g0_17n3 (@go 20 1 g0_20n1 (@go 21 3 g0_21n3 (@go 24 2 g0_24n2 (@go 26 1 g0_26n1 (@go 27 4 g0_27n4 (@go 31 1 g0_31n1 (@go 32 17 g0_32n17 (by decide +kernel))))))))))))))))))
-
-abbrev cs1 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 10 s1
-abbrev p1 := clear 10
-
-theorem g1_0n14 : part cs1 p1 0 14 := by decide +kernel
-
-theorem g1_14n13 : part cs1 p1 14 13 := by decide +kernel
-
-theorem g1_27n14 : part cs1 p1 27 14 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c1 : clear 11 s1 = true := by
-  apply clear_one (k := 8) (early := by decide +kernel)
-  change cs1.all p1 = true
-  let go := @part_next St cs1 p1
-  exact @go 0 14 g1_0n14 (@go 14 13 g1_14n13 (@go 27 14 g1_27n14 (by decide +kernel)))
-
-abbrev cs2 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 10 s2
-abbrev p2 := clear 10
-
-theorem g2_0n7 : part cs2 p2 0 7 := by decide +kernel
-
-theorem g2_7n10 : part cs2 p2 7 10 := by decide +kernel
-
-theorem g2_17n9 : part cs2 p2 17 9 := by decide +kernel
-
-theorem g2_26n18 : part cs2 p2 26 18 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c2 : clear 11 s2 = true := by
-  apply clear_one (k := 8) (early := by decide +kernel)
-  change cs2.all p2 = true
-  let go := @part_next St cs2 p2
-  exact @go 0 7 g2_0n7 (@go 7 10 g2_7n10 (@go 17 9 g2_17n9 (@go 26 18 g2_26n18 (by decide +kernel))))
-
-abbrev cs3 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 10 s3
-abbrev p3 := clear 10
-
-theorem g3_0n8 : part cs3 p3 0 8 := by decide +kernel
-
-theorem g3_8n12 : part cs3 p3 8 12 := by decide +kernel
-
-theorem g3_20n4 : part cs3 p3 20 4 := by decide +kernel
-
-theorem g3_24n12 : part cs3 p3 24 12 := by decide +kernel
-
-theorem g3_36n11 : part cs3 p3 36 11 := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem c3 : clear 11 s3 = true := by
-  apply clear_one (k := 8) (early := by decide +kernel)
-  change cs3.all p3 = true
-  let go := @part_next St cs3 p3
-  exact @go 0 8 g3_0n8 (@go 8 12 g3_8n12 (@go 20 4 g3_20n4 (@go 24 12 g3_24n12 (@go 36 11 g3_36n11 (by decide +kernel)))))
 
 abbrev cs4 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 10 s4
+
 abbrev p4 := clear 10
 
 theorem g4_0n2 : part cs4 p4 0 2 := by decide +kernel
@@ -7048,11 +6915,14 @@ theorem g4_2n2 : part cs4 p4 2 2 := by decide +kernel
 theorem g4_4n3 : part cs4 p4 4 3 := by decide +kernel
 
 abbrev z4_7 : W := ⟨4363141406,0xfff8000000000fffffffffffff,0x2425212909484a425212909484a425212909,0xb7b0000000000b7b5bdaded6f6,0x2425212909b7b2425212909b7b5bdaded6f6,0x40000000000000000000001000000000000000000000000000040040000000000000000000000040000000000,0,0x40000000000000000000001000000000000000000000000000040040000000000000000000000040000000000⟩
+
 abbrev s4_7 : St := (4363141406,0x228a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a2861861861861861861861861861861861861861861820,[z4_7,w1,w2,w3,w4,w5,w7,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_7 : cs4[7]! = s4_7 := by rfl
 
 abbrev cs4_7 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_7
+
 abbrev p4_7 := clear 9
 
 theorem g4_7_0n6 : part cs4_7 p4_7 0 6 := by decide +kernel
@@ -7078,11 +6948,14 @@ theorem g4_7n1 : ((cs4.drop 7).take 1).all p4 = true := by
 theorem g4_8n1 : part cs4 p4 8 1 := by decide +kernel
 
 abbrev z4_9 : W := ⟨4363141406,0xfff8000000000fffffffffffff,0x2425212909484a425212909484a425212909,0xb7b0000000000b7b5bdaded6f6,0x2425212909b7b2425212909b7b5bdaded6f6,0x40000000000000000000001000000000000000000000000000040040000000000000000000000040000000000,0,0x40000000000000000000001000000000000000000000000000040040000000000000000000000040000000000⟩
+
 abbrev s4_9 : St := (4363141406,0x228a28a28618a28a28a28a28a28a28a18a28a28628a28a28a18a2861861821821861861861861860861861820861861820,[z4_9,w6,w1,w2,w3,w4,w5,w7,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_9 : cs4[9]! = s4_9 := by rfl
 
 abbrev cs4_9 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_9
+
 abbrev p4_9 := clear 9
 
 theorem g4_9_0n12 : part cs4_9 p4_9 0 12 := by decide +kernel
@@ -7106,11 +6979,14 @@ theorem g4_10n6 : part cs4 p4 10 6 := by decide +kernel
 theorem g4_16n2 : part cs4 p4 16 2 := by decide +kernel
 
 abbrev z4_18 : W := ⟨2181572482,0x3ffe0000007ffffffffffff8000001fff,0x21810c086043021810c086043021810c086,0x3ef20000007de7ef3f79fbc8000001f79,0x21bef20860437de7ef3f79fbc821810df79,0x1000000040000001000000001000000000000000000000000000000000000040000000000000000000000,0,0x1000000040000001000000001000000000000000000000000000000000000040000000000000000000000⟩
+
 abbrev s4_18 : St := (2181572482,0x228a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a2861861861861861861861861861861861861861861820,[z4_18,w0,w2,w3,w4,w6,w7,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_18 : cs4[18]! = s4_18 := by rfl
 
 abbrev cs4_18 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_18
+
 abbrev p4_18 := clear 9
 
 theorem g4_18_0n4 : part cs4_18 p4_18 0 4 := by decide +kernel
@@ -7146,11 +7022,14 @@ theorem g4_18n1 : ((cs4.drop 18).take 1).all p4 = true := by
 theorem g4_19n1 : part cs4 p4 19 1 := by decide +kernel
 
 abbrev z4_20 : W := ⟨2181572482,0x3ffe0000007ffffffffffff8000001fff,0x21810c086043021810c086043021810c086,0x3ef20000007de7ef3f79fbc8000001f79,0x21bef20860437de7ef3f79fbc821810df79,0x1000000040000001000000001000000000000000000000000000000000000040000000000000000000000,0,0x1000000040000001000000001000000000000000000000000000000000000040000000000000000000000⟩
+
 abbrev s4_20 : St := (2181572482,0x218a18a18a28a18a28a28618a28a18a28a28a18a28a28a28a28a2861861861861860860821821821861861861861861820,[z4_20,w5,w0,w2,w3,w4,w6,w7,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_20 : cs4[20]! = s4_20 := by rfl
 
 abbrev cs4_20 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_20
+
 abbrev p4_20 := clear 9
 
 theorem g4_20_0n6 : part cs4_20 p4_20 0 6 := by decide +kernel
@@ -7186,11 +7065,14 @@ theorem g4_29n1 : part cs4 p4 29 1 := by decide +kernel
 theorem g4_30n1 : part cs4 p4 30 1 := by decide +kernel
 
 abbrev z4_31 : W := ⟨8726372872,0x7ffc0000000000003ffffff0000003ffe000,0x9e04f027813c09e04f027813c09e04f0278,0x761c0000000000003b0fd870000003b0e000,0x761c4f027813c09e3b0fd8713c09e3b0e278,0x1000000000000040000000000000000000000000000000000000000000000000000000000000000,0,0x1000000000000040000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s4_31 : St := (8726372872,0x228a28a28a28a28a28a18a28a28628a28628a28a28a28a28628a2861861861861861861861861861861861861861861820,[z4_31,w7,w0,w1,w3,w4,w5,w6,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_31 : cs4[31]! = s4_31 := by rfl
 
 abbrev cs4_31 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_31
+
 abbrev p4_31 := clear 9
 
 theorem g4_31_0n20 : part cs4_31 p4_31 0 20 := by decide +kernel
@@ -7216,11 +7098,14 @@ theorem g4_32n5 : part cs4 p4 32 5 := by decide +kernel
 theorem g4_37n1 : part cs4 p4 37 1 := by decide +kernel
 
 abbrev z4_38 : W := ⟨8732049928,0x7ffc001fffffffffc001fff0000003ffe000,0x9404a025012809404a025012809404a0250,0x76bc001dafed7f6bc001daf0000003b5e000,0x76bc4a1dafed7f6bc4a1daf1280943b5e250,0x40000040000000000000000000000000000000000000000000000000000000000000000,0,0x40000040000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s4_38 : St := (8732049928,0x228a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a2861861861861861861861861861861861861861861820,[z4_38,w0,w1,w2,w4,w5,w6,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_38 : cs4[38]! = s4_38 := by rfl
 
 abbrev cs4_38 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_38
+
 abbrev p4_38 := clear 9
 
 theorem g4_38_0n9 : part cs4_38 p4_38 0 9 := by decide +kernel
@@ -7246,11 +7131,14 @@ theorem g4_38n1 : ((cs4.drop 38).take 1).all p4 = true := by
 theorem g4_39n1 : part cs4 p4 39 1 := by decide +kernel
 
 abbrev z4_40 : W := ⟨8732049928,0x7ffc001fffffffffc001fff0000003ffe000,0x9404a025012809404a025012809404a0250,0x76bc001dafed7f6bc001daf0000003b5e000,0x76bc4a1dafed7f6bc4a1daf1280943b5e250,0x40000040000000000000000000000000000000000000000000000000000000000000000,0,0x40000040000000000000000000000000000000000000000000000000000000000000000⟩
+
 abbrev s4_40 : St := (8732049928,0x228a28a28a28a28a28a18a28a28628a28628a28a28a28a28628a2861861861861861861861861861861861861861861820,[z4_40,w7,w0,w1,w2,w4,w5,w6,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_40 : cs4[40]! = s4_40 := by rfl
 
 abbrev cs4_40 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_40
+
 abbrev p4_40 := clear 9
 
 theorem g4_40_0n24 : part cs4_40 p4_40 0 24 := by decide +kernel
@@ -7272,11 +7160,14 @@ theorem g4_40n1 : ((cs4.drop 40).take 1).all p4 = true := by
 theorem g4_41n2 : part cs4 p4 41 2 := by decide +kernel
 
 abbrev z4_43 : W := ⟨32280428804,0x7fffffe000fff8000000000fff8000000000,0x6427213909c84e427213909c84e427213909,0x1bd8dec00037b000000000037b0000000000,0x1bd8ded90937b642721390937b6427213909,0x1000000040000000001000000000000000000000000000000000000000000000000,0,0x1000000040000000001000000000000000000000000000000000000000000000000⟩
+
 abbrev s4_43 : St := (32280428804,0x228a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a2861861861861861861861861861861861861861861820,[z4_43,w0,w1,w2,w3,w5,w7,w8])
+
 set_option maxRecDepth 100000 in
 theorem link4_43 : cs4[43]! = s4_43 := by rfl
 
 abbrev cs4_43 := kidsL 32723560350 0x7fffffffffffffffffffffffffffffffffff bits3 9 s4_43
+
 abbrev p4_43 := clear 9
 
 theorem g4_43_0n18 : part cs4_43 p4_43 0 18 := by decide +kernel
@@ -7310,7 +7201,6 @@ theorem c4 : clear 11 s4 = true := by
   change cs4.all p4 = true
   let go := @part_next St cs4 p4
   exact @go 0 2 g4_0n2 (@go 2 2 g4_2n2 (@go 4 3 g4_4n3 (@go 7 1 g4_7n1 (@go 8 1 g4_8n1 (@go 9 1 g4_9n1 (@go 10 6 g4_10n6 (@go 16 2 g4_16n2 (@go 18 1 g4_18n1 (@go 19 1 g4_19n1 (@go 20 1 g4_20n1 (@go 21 5 g4_21n5 (@go 26 1 g4_26n1 (@go 27 1 g4_27n1 (@go 28 1 g4_28n1 (@go 29 1 g4_29n1 (@go 30 1 g4_30n1 (@go 31 1 g4_31n1 (@go 32 5 g4_32n5 (@go 37 1 g4_37n1 (@go 38 1 g4_38n1 (@go 39 1 g4_39n1 (@go 40 1 g4_40n1 (@go 41 2 g4_41n2 (@go 43 1 g4_43n1 (@go 44 5 g4_44n5 (@go 49 2 g4_49n2 (@go 51 7 g4_51n7 (@go 58 15 g4_58n15 (by decide +kernel)))))))))))))))))))))))))))))
-
 end Region2
 
 def row525 := baseLane 238609280 6 35 [] (by decide +kernel)
@@ -7463,17 +7353,72 @@ def row598 := atInputs4079 15270993920 6 35 [on4079 row542,on4079 row566,on4079 
 
 def row599 := atInputs4079 238608398 6 35 [on4079 row531,on4079 row534,on4079 row533,on4079 row384] (by decide +kernel)
 
-namespace Region2
 
+namespace Region2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem assembled : SubRefuteFrom 32723560350 (inpA 4079) 11 := by
+theorem factsOK : ∀ p ∈ lanes, SubRefuteFrom p.1 (inpA 4079) (p.2 - 1) := by
   let g := on4079
   let facts : List (Lane (inpA 4079)) := [g row537,g row564,g row386,g row583,g row586,g row596,g row122,g row108,g row563,g row585,g row546,g row559,g row96,g row554,g row535,g row547,g row538,row597,g row536,g row565,g row539,g row525,row598,row257,g row526,g row85,row599,g row527,g row364,g row370,g row385,g row309,g row119,g row353,g row269,g row358,g row582,g row595,g row290,g row109,g row368,g row573,g row555,g row322,g row99,g row531,g row550,g row344,g row298,g row355,g row360,g row371,g row319,g row359,g row272,g row275,g row594,g row541,g row115,g row22,g row281,g row569,g row549,g row560,g row357]
-  apply prove_submatAS (target := 10743194394) (ngoal := 21980365956) (m60 := 0x7fffffffffffffffffffffffffffffffffff) (guard := bits3) (binit := bits2) (lanes := lanes) (by decide +kernel) (laneList facts (by rfl))
-  rw [rootList]
-  exact (Bool.and_eq_true_iff.mpr ⟨c0,(Bool.and_eq_true_iff.mpr ⟨c1,(Bool.and_eq_true_iff.mpr ⟨c2,(Bool.and_eq_true_iff.mpr ⟨c3,(Bool.and_eq_true_iff.mpr ⟨c4,rfl⟩)⟩)⟩)⟩)⟩)
+  exact laneList facts (by rfl)
 
+abbrev masks : List Nat := [943, 1455, 1711, 1839, 1967]
+abbrev projected (a : Nat) := (inpA a).map (fun w => w &&& 32723560350)
+abbrev P (a : Nat) := RootFree 32723560350 (inpA a) 11 (inpA a)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem wiresGood : masks.all (fun a => (projected a).all (fun w => w != 0 && w != 32723560350)) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem covers : ((mkInpwA 32723560350 10743194394 lanes (inpA 4079)).sublists.filter (fun l => reqIn 32723560350 [] l && okRoot 0x7fffffffffffffffffffffffffffffffffff (packedGuard lanes.length) (packedBInit 11 lanes) 11 l)).all (fun l => masks.any (fun a => l.map W.tt == projected a)) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem combined (all : ∀ a ∈ masks, P a) : SubRefuteFrom 32723560350 (inpA 4079) 11 := by
+  apply subRefuteFrom_of_rootFree
+  have chk : checkNodeS 32723560350 10743194394 21980365956 0x7fffffffffffffffffffffffffffffffffff (packedGuard lanes.length) (packedBInit 11 lanes) 11 lanes = true := by decide +kernel
+  apply coverByRoots (checkNodeA_mk (A := inpA 4079) chk) factsOK
+  intro l hl zs hz hp
+  obtain ⟨a,ha,he⟩ := List.any_eq_true.mp (List.all_eq_true.mp covers l hl)
+  have eq := beq_iff_eq.mp he
+  rw [eq] at hp
+  apply (all a ha) zs (projected a).toFinset hz _ _ hp
+  · intro x hx
+    have hx' := List.mem_toFinset.mp hx
+    have good := List.all_eq_true.mp (List.all_eq_true.mp wiresGood a ha) x hx'
+    have nontrivial : x ≠ 0 ∧ x ≠ 32723560350 := by simpa using good
+    exact Finset.mem_filter.mpr ⟨hx, nontrivial⟩
+  · intro v hv
+    exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨v,hv,rfl⟩)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt943 := provedLane (inpA 943) 30541874972 9 56 [restrictLane 943 row547,restrictLane 943 row536,restrictLane 943 row539,restrictLane 943 row365,restrictLane 943 row548,restrictLane 943 row368,restrictLane 943 row360,restrictLane 943 row263,restrictLane 943 row550,restrictLane 943 row549,restrictLane 943 row540,restrictLane 943 row553,restrictLane 943 row552,restrictLane 943 row551,restrictLane 943 row374] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt943 : P 943 := prove_rootFreeExact (target := 10743194394) (ngoal := 21980365956) (m60 := 0x7fffffffffffffffffffffffffffffffffff) (lanes := [(30541874972,10)]) (guard := packedGuard [(30541874972,10)].length) (binit := packedBInit 11 [(30541874972,10)]) (by decide +kernel) (bc boundAt943.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt1455 := provedLane (inpA 1455) 32723437440 9 63 [restrictLane 1455 row538,restrictLane 1455 row539,restrictLane 1455 row85,restrictLane 1455 row307,restrictLane 1455 row275,restrictLane 1455 row22,restrictLane 1455 row263,restrictLane 1455 row541,restrictLane 1455 row540,restrictLane 1455 row86,restrictLane 1455 row529,restrictLane 1455 row542,restrictLane 1455 row545,restrictLane 1455 row543,restrictLane 1455 row544,restrictLane 1455 row90,restrictLane 1455 row91,restrictLane 1455 row552] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt1455 : P 1455 := prove_rootFreeExact (target := 10743194394) (ngoal := 21980365956) (m60 := 0x7fffffffffffffffffffffffffffffffffff) (lanes := [(32723437440,10)]) (guard := packedGuard [(32723437440,10)].length) (binit := packedBInit 11 [(32723437440,10)]) (by decide +kernel) (bc boundAt1455.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt1711 := provedLane (inpA 1711) 15270994816 9 56 [restrictLane 1711 row538,restrictLane 1711 row565,restrictLane 1711 row525,restrictLane 1711 row269,restrictLane 1711 row272,restrictLane 1711 row275,restrictLane 1711 row584,restrictLane 1711 row273,restrictLane 1711 row541,restrictLane 1711 row529,restrictLane 1711 row542,restrictLane 1711 row566,restrictLane 1711 row532,restrictLane 1711 row533,restrictLane 1711 row278] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt1711 : P 1711 := prove_rootFreeExact (target := 10743194394) (ngoal := 21980365956) (m60 := 0x7fffffffffffffffffffffffffffffffffff) (lanes := [(15270994816,10)]) (guard := packedGuard [(15270994816,10)].length) (binit := packedBInit 11 [(15270994816,10)]) (by decide +kernel) (bc boundAt1711.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def boundAt1839 := provedLane (inpA 1839) 15270994816 9 56 [restrictLane 1839 row538,restrictLane 1839 row565,restrictLane 1839 row525,restrictLane 1839 row269,restrictLane 1839 row272,restrictLane 1839 row275,restrictLane 1839 row584,restrictLane 1839 row273,restrictLane 1839 row541,restrictLane 1839 row529,restrictLane 1839 row542,restrictLane 1839 row566,restrictLane 1839 row532,restrictLane 1839 row533,restrictLane 1839 row278] (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt1839 : P 1839 := prove_rootFreeExact (target := 10743194394) (ngoal := 21980365956) (m60 := 0x7fffffffffffffffffffffffffffffffffff) (lanes := [(15270994816,10)]) (guard := packedGuard [(15270994816,10)].length) (binit := packedBInit 11 [(15270994816,10)]) (by decide +kernel) (bc boundAt1839.property ball_nil) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rebuilt1967 : P 1967 := prove_rootFreeExact (target := 10743194394) (ngoal := 21980365956) (m60 := 0x7fffffffffffffffffffffffffffffffffff) (lanes := lanes) (guard := packedGuard lanes.length) (binit := packedBInit 11 lanes) (by decide +kernel) (fun p hp => subRefuteFrom_mono (A := inpA 1967) (A' := inpA 4079) (by decide +kernel) (factsOK p hp)) (Bool.or_eq_true_iff.mpr (Or.inr c4))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem assembled : SubRefuteFrom 32723560350 (inpA 4079) 11 := combined (bc (P := P) rebuilt943 (bc (P := P) rebuilt1455 (bc (P := P) rebuilt1711 (bc (P := P) rebuilt1839 (bc (P := P) rebuilt1967 ball_nil)))))
 end Region2
 
 set_option maxRecDepth 100000 in
